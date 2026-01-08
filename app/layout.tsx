@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import CloudBackground from "./components/cloud-background";
+import BirdsBackground from "./components/birds-background";
+
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +29,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#e9f3ff]`}
       >
-        {children}
+        
+        <div className="relative min-h-screen overflow-hidden">
+          <div className="relative z-10 flex min-h-screen justify-center pb-8">
+            <div className="w-full">{children}</div>
+          </div>
+          <BirdsBackground />
+          <CloudBackground />
+          
+        </div>
       </body>
     </html>
   );
